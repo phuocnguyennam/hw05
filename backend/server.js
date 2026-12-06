@@ -24,7 +24,8 @@ app.post("/api/register", (req, res) => {
     [name, email, password],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
-      res.json({ message: "User created", id: this.lastID });
+      res.json({ message: "User registered successfully", id: this.lastID });
+    },
   );
 });
 
