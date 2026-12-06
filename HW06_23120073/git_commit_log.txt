@@ -1,0 +1,161 @@
+﻿commit 5724bb2eb46d64341e8e03b9788c2a6f421e667f
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 23:15:05 +0700
+
+    docs(hw06-readme): add HW06 README with self-assessment table and test summary
+
+ HW06_23120073/README.md | 60 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+commit 100bac56dae06acc8102afc1d691da95e1dc196a
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 23:15:05 +0700
+
+    docs(hw06-audit): add AI Critique (255 words) and full AI Audit Report
+
+ HW06_23120073/AI_Critique_and_AI_Audit_report.md | 33 ++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+commit 659da0f41e36defdbd46207ad9e36c33706a0198
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 23:15:05 +0700
+
+    feat(hw06-generator): add AI-driven API test generator design and Python pseudocode
+
+ HW06_23120073/ai_test_generator_design.md     | 102 +++++++++++++
+ HW06_23120073/ai_test_generator_pseudocode.py | 202 ++++++++++++++++++++++++++
+ 2 files changed, 304 insertions(+)
+
+commit bdb888f57f2af8e31f98a81d7752bd35df7adfca
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 23:15:05 +0700
+
+    docs(hw06-bugs): add root-cause bug report (12 bugs) with GitHub Issue links and 20 screenshots
+
+ HW06_23120073/Screenshots/Bug_01.png  | Bin 0 -> 30545 bytes
+ HW06_23120073/Screenshots/Bug_02.png  | Bin 0 -> 48207 bytes
+ HW06_23120073/Screenshots/Bug_03a.png | Bin 0 -> 48881 bytes
+ HW06_23120073/Screenshots/Bug_03b.png | Bin 0 -> 18266 bytes
+ HW06_23120073/Screenshots/Bug_04.png  | Bin 0 -> 33663 bytes
+ HW06_23120073/Screenshots/Bug_05.png  | Bin 0 -> 22697 bytes
+ HW06_23120073/Screenshots/Bug_06.png  | Bin 0 -> 23051 bytes
+ HW06_23120073/Screenshots/Bug_07a.png | Bin 0 -> 49820 bytes
+ HW06_23120073/Screenshots/Bug_07b.png | Bin 0 -> 14623 bytes
+ HW06_23120073/Screenshots/Bug_07c.png | Bin 0 -> 14524 bytes
+ HW06_23120073/Screenshots/Bug_08a.png | Bin 0 -> 51013 bytes
+ HW06_23120073/Screenshots/Bug_08b.png | Bin 0 -> 14404 bytes
+ HW06_23120073/Screenshots/Bug_08c.png | Bin 0 -> 14580 bytes
+ HW06_23120073/Screenshots/Bug_09a.png | Bin 0 -> 51710 bytes
+ HW06_23120073/Screenshots/Bug_09b.png | Bin 0 -> 23126 bytes
+ HW06_23120073/Screenshots/Bug_09c.png | Bin 0 -> 13305 bytes
+ HW06_23120073/Screenshots/Bug_10a.png | Bin 0 -> 23044 bytes
+ HW06_23120073/Screenshots/Bug_10b.png | Bin 0 -> 13399 bytes
+ HW06_23120073/Screenshots/Bug_11.png  | Bin 0 -> 14351 bytes
+ HW06_23120073/Screenshots/Bug_12.png  | Bin 0 -> 12455 bytes
+ HW06_23120073/bug_report.md           | 227 ++++++++++++++++++++++++++++++++++
+ 21 files changed, 227 insertions(+)
+
+commit aa6dc8d8e00f9529efa073c06e8a5253870e4a68
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 23:15:04 +0700
+
+    docs(hw06-cicd): add CI/CD run links, renamed screenshots, and execution evidence
+
+ HW06_23120073/Screenshots/ci_run1_pass.png         | Bin 0 -> 245626 bytes
+ HW06_23120073/Screenshots/ci_run2_fail.png         | Bin 0 -> 243750 bytes
+ ...134615.png => newman_html_report_localhost.png} | Bin
+ ...130347.png => postman_console_x_student_id.png} | Bin
+ HW06_23120073/cicd_report.md                       |  24 ++++++++---------
+ HW06_23120073/report.md                            |  30 +++++++++++++++++++++
+ 6 files changed, 42 insertions(+), 12 deletions(-)
+
+commit 5b20e7df813184f4d51f7aaecba8f25053fb2c6f
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 14:50:52 +0700
+
+    Revert "test(ci): introduce schema regression on POST /api/register to verify CI gate"
+    
+    This reverts commit d30fe8e0f27d5cb0d922bdfee3a55f2ba17becd4.
+
+ backend/server.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit d30fe8e0f27d5cb0d922bdfee3a55f2ba17becd4
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 14:48:18 +0700
+
+    test(ci): introduce schema regression on POST /api/register to verify CI gate
+
+ backend/server.js | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 804fba81682a3517ed51d0e5869d97ee82465dd2
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-12-06 14:44:03 +0700
+
+    feat(ci): add HW06 API test suite and GitHub Actions Newman pipeline
+
+ .github/workflows/api-tests.yml                    |    112 +
+ HW06_23120073/HW06_23120073_API_TestCases.xlsx     |    Bin 0 -> 56398 bytes
+ HW06_23120073/Screenshots/AItest_generator.png     |    Bin 0 -> 46270 bytes
+ .../Screenshots/Screenshot 2026-12-06 130347.png   |    Bin 0 -> 328302 bytes
+ .../Screenshots/Screenshot 2026-12-06 134615.png   |    Bin 0 -> 211040 bytes
+ HW06_23120073/api_test_cases.md                    |    339 +
+ HW06_23120073/api_test_cases_extension.md          |     72 +
+ HW06_23120073/cicd_report.md                       |     59 +
+ ...shop_api_tests_23120073.postman_collection.json |   7038 +
+ ..._ci_regression_23120073.postman_collection.json |    976 +
+ .../eshop_fr01_datadriven.postman_collection.json  |     75 +
+ .../postman/eshop_local.postman_environment.json   |     42 +
+ HW06_23120073/postman/fr01_password_bva_data.csv   |      8 +
+ HW06_23120073/report.md                            |    331 +
+ HW06_23120073/reports/ci_regression_report.html    |   6755 +
+ .../reports/newman_datadriven_23120073.html        |   3061 +
+ HW06_23120073/reports/newman_report_23120073.html  |  46425 +++
+ HW06_23120073/reports/newman_summary_23120073.json | 351221 ++++++++++++++++++
+ HW06_23120073/tools/build_ci_collection.js         |    349 +
+ HW06_23120073/tools/build_postman.js               |   1559 +
+ HW06_23120073/tools/export_excel.py                |    505 +
+ HW06_23120073/tools/update_report_results.py       |    174 +
+ 22 files changed, 419101 insertions(+)
+
+commit 69de1787f676c11cd1cdc88b709b2c76476f9145
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-11-23 00:17:02 +0700
+
+    docs(hw05-report): remove directory structure appendix from Report.md and regenerate Report.pdf
+
+ HW05_23120073/AI Audit Report.pdf | Bin 218101 -> 218101 bytes
+ HW05_23120073/Report.md           |  15 ---------------
+ HW05_23120073/Report.pdf          | Bin 498739 -> 494916 bytes
+ HW05_23120073/git_commit_log.txt  |  18 +++++++++++++++---
+ 4 files changed, 15 insertions(+), 18 deletions(-)
+
+commit 2968de6cbfda60c150e006b25fcea745990fddf3
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-11-23 00:15:38 +0700
+
+    chore(hw05-gitlog): finalize step-by-step Git commit log
+
+ HW05_23120073/git_commit_log.txt | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
+
+commit 1a436b98ae3b34d3f65310dbcca0b6509384f00c
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-11-23 00:15:38 +0700
+
+    docs(hw05-pdf): export Report.pdf and AI Audit Report.pdf for final submission
+
+ HW05_23120073/AI Audit Report.pdf  | Bin 0 -> 218101 bytes
+ HW05_23120073/Report.pdf           | Bin 0 -> 498739 bytes
+ HW05_23120073/tools/export_pdfs.py |  70 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 70 insertions(+)
+
+commit 022669e33fe2ba5292594f03d714c0472dc9e426
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   2026-11-23 00:11:49 +0700
+
+    chore(hw05-gitlog): update Git commit log with README commit
+
+ HW05_23120073/git_commit_log.txt | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
