@@ -329,3 +329,33 @@
 | **TC-FR17-39b** | Kiểm tra Schema lỗi khi gửi JSON sai cú pháp | Malformed JSON schema | Admin login | `POST /api/admin/coupons` với raw `{"code":"BROKEN",` | HTTP `400 Bad Request`, không `500`, không rò rỉ stack trace. | AI-Fixed *(tách từ TC-39)* | ❌ **FAIL** (HTTP 400, lộ stack trace) |
 
 ---
+
+# PHẦN 4: BẰNG CHỨNG THỰC THI POSTMAN, NEWMAN & CI/CD
+
+## 4.1 Các Tính Năng Postman Đã Sử Dụng (Mục 6)
+- **Workspace & Collections:** Tổ chức thành 3 Collection chuyên biệt (`eshop_api_tests_23120073`, `eshop_ci_regression_23120073`, `eshop_fr01_datadriven`) chia theo thư mục `Setup / FR-01 / FR-08 / FR-17`.
+- **Environments & Variables:** Dùng Environment `EShop Local (localhost:3000) — 23120073` quản lý `baseUrl`, `studentId`, tài khoản seed, `jwtSecret`, và các biến động (`adminToken`, `userToken`, `userBToken`, `runId`, `orderId`, `couponId`).
+- **Collection-level Pre-request Script & Test Script:** Tự động gắn header `X-Student-Id: 23120073` vào mọi request, sinh `runId` duy nhất, tạo JWT hết hạn bằng `CryptoJS.HmacSHA256` cho `TC-FR08-26`, và kiểm tra thời gian phản hồi `< 2000ms`.
+- **Collection Runner & Data-Driven Testing:** Chạy lặp tự động với file dữ liệu `postman/fr01_password_bva_data.csv` (7 iterations).
+- **Newman CLI & `newman-reporter-htmlextra`:** Xuất báo cáo HTML chi tiết ([newman_report_23120073.html](./reports/newman_report_23120073.html) & [newman_datadriven_23120073.html](./reports/newman_datadriven_23120073.html)).
+
+## 4.2 Bằng Chứng Anti-AI-Cheat (Postman Console & Newman Localhost)
+
+### 1) Postman Collection Runner & Console (`X-Student-Id: 23120073`)
+![Postman Console X-Student-Id 23120073](./Screenshots/postman_console_x_student_id.png)
+
+### 2) Báo Cáo Newman HTML trên `http://localhost:3000`
+![Newman HTML Report Localhost](./Screenshots/newman_html_report_localhost.png)
+
+## 4.3 Kết Quả Tích Hợp CI/CD (GitHub Actions)
+- **Báo cáo CI/CD chi tiết:** [cicd_report.md](./cicd_report.md)
+- **Workflow:** [`.github/workflows/api-tests.yml`](../.github/workflows/api-tests.yml)
+- **Run #1 — All Passing (✅):** Commit [`804fba8`](https://github.com/phuocnguyennam/hw05/commit/804fba8) · [Actions Run `47624340558`](https://github.com/phuocnguyennam/hw05/actions/runs/47624340558)
+- **Run #2 — 1 Test Case Failing (❌ `TC-FR01-35`):** Commit [`d30fe8e`](https://github.com/phuocnguyennam/hw05/commit/d30fe8e) · [Actions Run `47624667608`](https://github.com/phuocnguyennam/hw05/actions/runs/47624667608)
+- **Commit khôi phục (Revert):** [`5b20e7d`](https://github.com/phuocnguyennam/hw05/commit/5b20e7d)
+
+### Run #1 — All API Test Cases Passing (✅)
+![CI Run 1 - All Passing](./Screenshots/ci_run1_pass.png)
+
+### Run #2 — One Test Case Failing (❌)
+![CI Run 2 - One Failing](./Screenshots/ci_run2_fail.png)

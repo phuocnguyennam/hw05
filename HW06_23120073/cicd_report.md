@@ -31,29 +31,29 @@ Pipeline được định nghĩa tại `.github/workflows/api-tests.yml`, tự �
 
 ### 2.1 Run #1 — All API Test Cases Passing (✅ PASS)
 
-- **Commit SHA / Link:** `<Điền link commit #1 sau khi push, vd: https://github.com/phuocnguyennam/hw05/commit/...>`
-- **GitHub Actions Run Link:** `<Điền link Actions Run #1>`
+- **Commit SHA / Link:** [`804fba8`](https://github.com/phuocnguyennam/hw05/commit/804fba8)
+- **GitHub Actions Run Link:** [Run #1 — `47624340558`](https://github.com/phuocnguyennam/hw05/actions/runs/47624340558)
 - **Mô tả thay đổi:** Thêm bộ kiểm thử API `HW06_23120073/` và cấu hình GitHub Actions `.github/workflows/api-tests.yml` trên SUT nguyên bản.
-- **Kết quả:** Job `ci-regression-gate` **✅ PASS 100%** (22/22 requests, 0 assertion failed).
+- **Kết quả:** Job `ci-regression-gate` **✅ PASS 100%** (22/22 requests, 60/60 assertions, tổng thời gian `49s`, xuất `2` artifacts).
 - **Ảnh chụp màn hình:**
-  - *(Chèn ảnh trang GitHub Actions Run xanh và log Newman tại đây)*
-  - `![CI Run 1 - All Passing](./screenshots/ci_run1_pass.png)`
+
+![CI Run 1 - All Passing](./Screenshots/ci_run1_pass.png)
 
 ---
 
 ### 2.2 Run #2 — One Test Case Failing (❌ FAIL)
 
-- **Commit SHA / Link:** `<Điền link commit #2 sau khi push>`
-- **GitHub Actions Run Link:** `<Điền link Actions Run #2>`
+- **Commit SHA / Link:** [`d30fe8e`](https://github.com/phuocnguyennam/hw05/commit/d30fe8e)
+- **GitHub Actions Run Link:** [Run #2 — `47624667608`](https://github.com/phuocnguyennam/hw05/actions/runs/47624667608)
 - **Mô tả thay đổi gây lỗi có kiểm soát:** Tại `backend/server.js` (endpoint `POST /api/register`), thay đổi chuỗi phản hồi `"User registered successfully"` thành `"User created"` — vi phạm hợp đồng schema của `api_specification.md` §1.1.
-- **Kết quả:** Job `ci-regression-gate` **❌ FAIL đúng 1 test case** (`TC-FR01-35: Exact register response schema (200 OK)` — assertion mong đợi `"User registered successfully"` nhưng nhận `"User created"`), các test case còn lại đều PASS. Pipeline tự động chặn build và vẫn upload artifact `ci_regression_report.html`.
+- **Kết quả:** Job `ci-regression-gate` **❌ FAIL đúng 1 test case** (`TC-FR01-35: Exact register response schema (200 OK)` — assertion mong đợi `"User registered successfully"` nhưng nhận `"User created"`), `exit code 1`. Pipeline tự động chặn build và vẫn upload artifact `ci_regression_report.html`.
 - **Ảnh chụp màn hình:**
-  - *(Chèn ảnh trang GitHub Actions Run đỏ và log Newman chỉ rõ đúng 1 assertion fail tại đây)*
-  - `![CI Run 2 - One Failing](./screenshots/ci_run2_fail.png)`
+
+![CI Run 2 - One Failing](./Screenshots/ci_run2_fail.png)
 
 ---
 
 ### 2.3 Khôi phục nhánh `main` (Revert)
 
-- **Commit Revert Link:** `<Điền link commit #3 revert backend/server.js>`
-- **Kết quả:** Sau khi khôi phục `"User registered successfully"`, pipeline trên nhánh `main` quay về trạng thái **✅ PASS 100%**.
+- **Commit Revert Link:** [`5b20e7d`](https://github.com/phuocnguyennam/hw05/commit/5b20e7d) (`Revert "test(ci): introduce schema regression on POST /api/register to verify CI gate"`)
+- **Kết quả:** Sau khi khôi phục `"User registered successfully"`, nhánh `main` trở về trạng thái sạch và pipeline **✅ PASS 100%**.
