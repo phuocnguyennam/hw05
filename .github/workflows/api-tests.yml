@@ -1,0 +1,112 @@
+name: EShop API Tests CI/CD (23120073)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  ci-regression-gate:
+    name: API Regression Gate (FR-01, FR-08, FR-17)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install
+
+      - name: Install Newman & HTML Extra Reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop Backend Server
+        working-directory: backend
+        run: |
+          nohup node server.js > ../backend.log 2>&1 &
+          echo "Waiting for http://localhost:3000/api/products ..."
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/products | grep -q "200"; then
+              echo "Backend is UP!"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend failed to start. Logs:"
+          cat ../backend.log
+          exit 1
+
+      - name: Run Newman CI Regression Gate
+        run: |
+          mkdir -p HW06_23120073/reports
+          newman run HW06_23120073/postman/eshop_ci_regression_23120073.postman_collection.json \
+            -e HW06_23120073/postman/eshop_local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export HW06_23120073/reports/ci_regression_report.html \
+            --reporter-htmlextra-title "EShop SUT - CI Regression Gate (23120073)"
+
+      - name: Upload CI Regression HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-regression-newman-report
+          path: HW06_23120073/reports/ci_regression_report.html
+
+  full-audit-suite:
+    name: Full 136-TC Audit Suite (Non-blocking Report)
+    runs-on: ubuntu-latest
+    needs: ci-regression-gate
+    if: always()
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm install
+
+      - name: Install Newman & HTML Extra Reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop Backend Server
+        working-directory: backend
+        run: |
+          nohup node server.js > ../backend.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/products | grep -q "200"; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+
+      - name: Run Full 163-Request Newman Suite
+        continue-on-error: true
+        run: |
+          mkdir -p HW06_23120073/reports
+          newman run HW06_23120073/postman/eshop_api_tests_23120073.postman_collection.json \
+            -e HW06_23120073/postman/eshop_local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export HW06_23120073/reports/ci_full_audit_report.html \
+            --reporter-htmlextra-title "EShop SUT - Full 136-TC Audit Report (23120073)"
+
+      - name: Upload Full Audit HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-audit-newman-report
+          path: HW06_23120073/reports/ci_full_audit_report.html
