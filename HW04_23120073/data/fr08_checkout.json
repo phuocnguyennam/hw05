@@ -1,0 +1,133 @@
+{
+  "feature": "FR-08 – Thanh toán (Checkout)",
+  "source": "README.md mục FR-08 (dòng 102–108), FR-21 (dòng 242–248), FR-23 (dòng 258–263), SEC-02 (dòng 279)",
+  "defaults": {
+    "password": "Test1234!"
+  },
+  "checkoutFlows": [
+    {
+      "id": "TC-FR08-01",
+      "title": "Đã đăng nhập, giỏ có 1 sản phẩm → đặt hàng thành công",
+      "partition": "Đã đăng nhập (V) × Giỏ 1 sản phẩm (V)",
+      "type": "positive",
+      "authMode": "valid",
+      "items": [
+        { "productId": 5, "quantity": 1 }
+      ],
+      "expectedStatus": 200
+    },
+    {
+      "id": "TC-FR08-02",
+      "title": "Chưa đăng nhập vào trang thanh toán → không thể thanh toán",
+      "partition": "Chưa đăng nhập (I)",
+      "type": "negative",
+      "authMode": "none",
+      "items": [
+        { "productId": 5, "quantity": 1 }
+      ],
+      "expectedStatus": 401
+    },
+    {
+      "id": "TC-FR08-03",
+      "title": "Token không hợp lệ trong localStorage → không thể thanh toán",
+      "partition": "Token không hợp lệ (I)",
+      "type": "negative",
+      "authMode": "invalid",
+      "invalidToken": "invalid.jwt.token.hw04",
+      "items": [
+        { "productId": 5, "quantity": 1 }
+      ],
+      "expectedStatus": 403
+    }
+  ],
+  "totalCalculations": [
+    {
+      "id": "TC-FR08-04",
+      "title": "Tổng tiền với 1 sản phẩm, số lượng 1 bằng đúng đơn giá",
+      "partition": "1 sản phẩm × số lượng 1 (V)",
+      "type": "positive",
+      "items": [
+        { "productId": 5, "quantity": 1 }
+      ]
+    },
+    {
+      "id": "TC-FR08-05",
+      "title": "Tổng tiền với nhiều sản phẩm, số lượng > 1 bằng Σ(đơn giá × số lượng)",
+      "partition": "Nhiều sản phẩm × số lượng > 1 (V)",
+      "type": "positive",
+      "items": [
+        { "productId": 4, "quantity": 2 },
+        { "productId": 5, "quantity": 3 }
+      ]
+    }
+  ],
+  "readonlyTotalCheck": {
+    "id": "TC-FR08-06",
+    "title": "Tổng tiền thanh toán không cho phép người dùng chỉnh sửa trực tiếp",
+    "partition": "Tổng tiền do hệ thống tính (V)",
+    "type": "negative",
+    "items": [
+      { "productId": 5, "quantity": 1 }
+    ],
+    "tamperedValue": "1000"
+  },
+  "itemListCheck": {
+    "id": "TC-FR08-07",
+    "title": "Danh sách sản phẩm trên trang thanh toán khớp đầy đủ với giỏ hàng",
+    "partition": "Hiển thị danh sách sản phẩm đặt mua (V)",
+    "type": "positive",
+    "items": [
+      { "productId": 1, "quantity": 1 },
+      { "productId": 4, "quantity": 2 }
+    ]
+  },
+  "serverRecalcCheck": {
+    "id": "TC-FR08-08",
+    "title": "Client gửi total_amount bị sửa đổi → backend tự tính lại, không lưu giá trị giả",
+    "partition": "total_amount bị client sửa (I)",
+    "type": "security",
+    "items": [
+      { "productId": 5, "quantity": 1 }
+    ],
+    "tamperedTotal": 1
+  },
+  "cartClearCheck": {
+    "id": "TC-FR08-09",
+    "title": "Sau khi thanh toán thành công, giỏ hàng được xóa trống",
+    "partition": "Trạng thái giỏ hàng sau checkout (V)",
+    "type": "positive",
+    "items": [
+      { "productId": 5, "quantity": 1 }
+    ]
+  },
+  "guiChecks": [
+    {
+      "id": "TC-FR08-10",
+      "title": "Trang Thanh toán có hiển thị Breadcrumb",
+      "type": "gui",
+      "check": "breadcrumb",
+      "source": "FR-23 dòng 263"
+    },
+    {
+      "id": "TC-FR08-11",
+      "title": "Định dạng tiền tệ trên trang Thanh toán dùng ký hiệu ₫ và phân cách hàng nghìn",
+      "type": "gui",
+      "check": "currencyFormat",
+      "source": "FR-21 dòng 246"
+    },
+    {
+      "id": "TC-FR08-12",
+      "title": "Trang Thanh toán có đúng 1 thẻ <h1>",
+      "type": "gui",
+      "check": "singleH1",
+      "source": "FR-21 dòng 247"
+    },
+    {
+      "id": "TC-FR08-13",
+      "title": "Nút Xác Nhận Thanh Toán dùng màu xanh dương (hành động tích cực)",
+      "type": "gui",
+      "check": "positiveButtonBlue",
+      "source": "FR-21 dòng 245"
+    }
+  ]
+}
