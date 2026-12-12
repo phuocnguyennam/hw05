@@ -69,8 +69,8 @@ test.describe('FR-08 Thanh toán (Checkout)', () => {
         }
         await checkoutPage.prepareCartAndGoToCheckout(tc.items, false);
         const res = await checkoutPage.submitCheckoutAndWaitApi();
-        expect([401, 403], 'API /checkout phải từ chối khi chưa đăng nhập hoặc token không hợp lệ').toContain(
-          res.status(),
+        expect(res.status(), `API /checkout phải trả ${tc.expectedStatus} khi authMode=${tc.authMode}`).toBe(
+          tc.expectedStatus,
         );
         await expect(checkoutPage.successHeading).not.toBeVisible();
       }
@@ -217,7 +217,7 @@ test.describe('FR-08 Thanh toán (Checkout)', () => {
         await expect(page.locator('h1'), 'Trang Thanh toán phải có đúng 1 thẻ <h1> (FR-21)').toHaveCount(1);
       } else if (tc.check === 'positiveButtonBlue') {
         const bg = await checkoutPage.submitButton.evaluate((el) => getComputedStyle(el).backgroundColor);
-        const match = bg.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+        const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
         expect(match, `Không đọc được màu nền: ${bg}`).not.toBeNull();
         const [, r, g, b] = match!.map(Number);
         expect(b > r && b > g, `Nút tích cực phải dùng màu xanh dương (FR-21), thực tế: ${bg}`).toBe(true);
