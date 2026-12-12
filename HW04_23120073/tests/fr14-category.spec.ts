@@ -169,7 +169,7 @@ test.describe('FR-14 Quản lý Danh mục (Category CRUD)', () => {
       } else if (tc.check === 'deleteButtonRed') {
         const firstDeleteBtn = adminPage.tableRows.first().getByRole('button', { name: 'Xóa' });
         const bg = await firstDeleteBtn.evaluate((el) => getComputedStyle(el).backgroundColor);
-        const match = bg.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+        const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
         expect(match, `Không đọc được màu nền: ${bg}`).not.toBeNull();
         const [, r, g, b] = match!.map(Number);
         expect(r > g && r > b, `Nút Xóa phải dùng màu đỏ (FR-21), thực tế: ${bg}`).toBe(true);

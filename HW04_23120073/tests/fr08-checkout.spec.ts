@@ -42,6 +42,9 @@ async function loginViaUI(
 }
 
 test.describe('FR-08 Thanh toán (Checkout)', () => {
+  test.beforeEach(() => {
+    test.info().annotations.push({ type: 'Feature', description: data.feature });
+  });
   // ---------- Luồng thanh toán theo trạng thái đăng nhập (TC-FR08-01..03) ----------
   for (const tc of data.checkoutFlows) {
     test(`${tc.id} ${tc.title}`, { tag: [`@${tc.type}`, '@FR-08'] }, async ({ page, request, browserName }) => {

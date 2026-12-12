@@ -21,6 +21,9 @@ const tokenOf = (page: import('@playwright/test').Page) =>
   page.evaluate(() => window.localStorage.getItem('token'));
 
 test.describe('FR-02 Đăng nhập & Khóa tài khoản', () => {
+  test.beforeEach(() => {
+    test.info().annotations.push({ type: 'Feature', description: data.feature });
+  });
   // ---------- Chuỗi lần đăng nhập (đơn lẻ, sai liên tiếp, khóa, hết khóa) ----------
   for (const tc of data.attemptSequences) {
     test(`${tc.id} ${tc.title}`, { tag: [`@${tc.type}`, '@FR-02'] }, async ({ page, request, browserName }) => {
