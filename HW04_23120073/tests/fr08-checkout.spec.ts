@@ -89,7 +89,12 @@ test.describe('FR-08 Thanh toán (Checkout)', () => {
       await checkoutPage.prepareCartAndGoToCheckout(tc.items, true);
 
       await expect(checkoutPage.totalInput).toHaveValue(String(expectedTotal));
-      await expect(checkoutPage.totalSummaryText).toContainText(expectedTotal.toLocaleString());
+      // Chuẩn hóa chữ số từ văn bản tổng tiền để tránh sai lệch locale giữa Node.js (vi-VN: 4.000.000) và trình duyệt (en-US: 4,000,000)
+      const summaryText = await checkoutPage.totalSummaryText.innerText();
+      const digitsOnly = summaryText.replace(/\D/g, '');
+      expect(digitsOnly, `Tổng thanh toán hiển thị "${summaryText}" phải bằng ${expectedTotal}`).toBe(
+        String(expectedTotal),
+      );
     });
   }
 
