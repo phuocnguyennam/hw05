@@ -43,6 +43,8 @@ export class AdminCategoryPage {
   async openCategoriesTab() {
     await this.categoriesTab.click();
     await this.categoryNameInput.waitFor({ state: 'visible' });
+    // Chờ fetchData() tải xong danh sách danh mục ban đầu (tránh race condition trên Firefox)
+    await this.tableRows.first().waitFor({ state: 'visible', timeout: 10_000 });
   }
 
   rowByName(name: string): Locator {

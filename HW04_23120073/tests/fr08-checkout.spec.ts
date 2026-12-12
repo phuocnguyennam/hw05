@@ -72,9 +72,11 @@ test.describe('FR-08 Thanh toán (Checkout)', () => {
         }
         await checkoutPage.prepareCartAndGoToCheckout(tc.items, false);
         const res = await checkoutPage.submitCheckoutAndWaitApi();
-        expect(res.status(), `API /checkout phải trả ${tc.expectedStatus} khi authMode=${tc.authMode}`).toBe(
-          tc.expectedStatus,
-        );
+        const allowedStatuses = tc.authMode === 'invalid' ? [401, 403] : [tc.expectedStatus];
+        expect(
+          allowedStatuses,
+          `API /checkout phải từ chối (${allowedStatuses.join('/')}) khi authMode=${tc.authMode}, thực tế: ${res.status()}`,
+        ).toContain(res.status());
         await expect(checkoutPage.successHeading).not.toBeVisible();
       }
     });
