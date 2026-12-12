@@ -46,7 +46,15 @@ export class AdminCategoryPage {
   }
 
   rowByName(name: string): Locator {
-    return this.tableRows.filter({ has: this.page.locator('td').nth(1).filter({ hasText: name }) });
+    return this.tableRows.filter({
+      has: this.page.locator('td').nth(1).getByText(name, { exact: true }),
+    });
+  }
+
+  rowById(id: number): Locator {
+    return this.tableRows.filter({
+      has: this.page.locator('td').first().getByText(`#${id}`, { exact: true }),
+    });
   }
 
   /** Thêm danh mục qua form UI và trả về id vừa tạo (nếu API trả về). */

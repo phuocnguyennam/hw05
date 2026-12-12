@@ -22,9 +22,11 @@ test.describe('FR-14 Quản lý Danh mục (Category CRUD)', () => {
     const adminToken = await apiLogin(request, data.admin.email, data.admin.password);
     while (createdCategoryIds.length > 0) {
       const id = createdCategoryIds.pop()!;
-      await request.delete(`${API_URL}/categories/${id}`, {
-        headers: { Authorization: `Bearer ${adminToken}` },
-      });
+      await request
+        .delete(`${API_URL}/categories/${id}`, {
+          headers: { Authorization: `Bearer ${adminToken}` },
+        })
+        .catch(() => null);
     }
   });
 
@@ -45,9 +47,10 @@ test.describe('FR-14 Quản lý Danh mục (Category CRUD)', () => {
 
       if (tc.expectedCreated) {
         expect(postResult?.status, 'API POST /categories phải trả 200').toBe(200);
+        expect(postResult?.id, 'API phải trả về id danh mục vừa tạo').toBeDefined();
         await expect(adminPage.tableRows).toHaveCount(countBefore + 1);
-        const lastRowNameCell = adminPage.tableRows.last().locator('td').nth(1);
-        await expect(lastRowNameCell).toHaveText(name);
+        const createdRowNameCell = adminPage.rowById(postResult!.id!).locator('td').nth(1);
+        await expect(createdRowNameCell).toHaveText(name);
 
         if (tc.checkXss) {
           const xssFired = await page.evaluate(() => Boolean((window as unknown as Record<string, unknown>).__xssFired));
@@ -57,7 +60,7 @@ test.describe('FR-14 Quản lý Danh mục (Category CRUD)', () => {
         if (tc.verifyReload) {
           await page.reload();
           await adminPage.openCategoriesTab();
-          await expect(adminPage.tableRows.last().locator('td').nth(1)).toHaveText(name);
+          await expect(adminPage.rowById(postResult!.id!).locator('td').nth(1)).toHaveText(name);
         }
       } else {
         // Tên rỗng hoặc chỉ khoảng trắng phải bị từ chối, bảng không thêm dòng mới
