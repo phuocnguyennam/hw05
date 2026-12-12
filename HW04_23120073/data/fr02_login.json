@@ -1,0 +1,141 @@
+{
+  "feature": "FR-02 – Đăng nhập & Khóa tài khoản",
+  "source": "README.md mục FR-02 (dòng 38–44), FR-22 (dòng 250–255)",
+  "defaults": {
+    "password": "Test1234!",
+    "lockThreshold": 3,
+    "lockSeconds": 30
+  },
+  "attemptSequences": [
+    {
+      "id": "TC-FR02-01",
+      "title": "Email đã đăng ký + mật khẩu đúng → đăng nhập thành công",
+      "partition": "Email đã đăng ký (V) × Mật khẩu đúng (V)",
+      "type": "positive",
+      "attempts": ["VALID"],
+      "waitBeforeLastSec": 0,
+      "expected": "success"
+    },
+    {
+      "id": "TC-FR02-02",
+      "title": "Email đã đăng ký + mật khẩu sai → từ chối",
+      "partition": "Mật khẩu sai (I)",
+      "type": "negative",
+      "attempts": ["Wrong1234!"],
+      "waitBeforeLastSec": 0,
+      "expected": "failure"
+    },
+    {
+      "id": "TC-FR02-03",
+      "title": "Mật khẩu chỉ khác chữ hoa/thường → từ chối",
+      "partition": "Mật khẩu sai – khác hoa/thường (I)",
+      "type": "negative",
+      "attempts": ["test1234!"],
+      "waitBeforeLastSec": 0,
+      "expected": "failure"
+    },
+    {
+      "id": "TC-FR02-04",
+      "title": "Email chưa đăng ký → từ chối",
+      "partition": "Email chưa đăng ký (I)",
+      "type": "negative",
+      "emailOverride": "not.registered.hw04@eshop.com",
+      "attempts": ["VALID"],
+      "waitBeforeLastSec": 0,
+      "expected": "failure"
+    },
+    {
+      "id": "TC-FR02-06",
+      "title": "Sai 2 lần rồi nhập đúng (dưới ngưỡng khóa) → đăng nhập thành công",
+      "partition": "Số lần sai liên tiếp = 2 (V – biên dưới ngưỡng 3)",
+      "type": "edge",
+      "attempts": ["Wrong1234!", "Wrong1234!", "VALID"],
+      "waitBeforeLastSec": 0,
+      "expected": "success"
+    },
+    {
+      "id": "TC-FR02-07",
+      "title": "Sai 3 lần liên tiếp (đúng ngưỡng) → bị khóa, nhập đúng ngay vẫn bị từ chối",
+      "partition": "Số lần sai liên tiếp = 3 (I – đúng ngưỡng khóa)",
+      "type": "edge",
+      "attempts": ["Wrong1234!", "Wrong1234!", "Wrong1234!", "VALID"],
+      "waitBeforeLastSec": 0,
+      "expected": "failure"
+    },
+    {
+      "id": "TC-FR02-08",
+      "title": "Đang trong thời gian khóa (< 30 giây) + mật khẩu đúng → vẫn bị từ chối",
+      "partition": "Thời gian từ lúc khóa < 30 giây (I)",
+      "type": "edge",
+      "attempts": ["Wrong1234!", "Wrong1234!", "Wrong1234!", "VALID"],
+      "waitBeforeLastSec": 15,
+      "expected": "failure"
+    },
+    {
+      "id": "TC-FR02-09",
+      "title": "Hết thời gian khóa (≥ 30 giây) + mật khẩu đúng → đăng nhập thành công",
+      "partition": "Thời gian từ lúc khóa ≥ 30 giây (V)",
+      "type": "edge",
+      "attempts": ["Wrong1234!", "Wrong1234!", "Wrong1234!", "VALID"],
+      "waitBeforeLastSec": 32,
+      "expected": "success"
+    },
+    {
+      "id": "TC-FR02-10",
+      "title": "Sai 2 → đúng → sai 1 → đúng (không liên tiếp) → không bị khóa",
+      "partition": "Các lần sai không liên tiếp (V)",
+      "type": "edge",
+      "attempts": ["Wrong1234!", "Wrong1234!", "VALID", "Wrong1234!", "VALID"],
+      "waitBeforeLastSec": 0,
+      "expected": "success"
+    }
+  ],
+  "invalidEmailFormat": [
+    {
+      "id": "TC-FR02-05",
+      "title": "Email sai định dạng (thiếu @) → validate HTML5 chặn, không gửi request",
+      "partition": "Email sai định dạng (I)",
+      "type": "negative",
+      "email": "test.eshop.com",
+      "password": "Test1234!"
+    }
+  ],
+  "authHeader": [
+    {
+      "id": "TC-FR02-11",
+      "title": "Sau khi đăng nhập, request cần xác thực gửi kèm Authorization: Bearer <token>",
+      "partition": "Đã đăng nhập (V)",
+      "type": "positive",
+      "protectedEndpoint": "/api/users/me"
+    }
+  ],
+  "fieldAttributes": [
+    {
+      "id": "TC-FR02-12",
+      "title": "Ô Email dùng type=\"email\"",
+      "type": "gui",
+      "field": "email",
+      "attribute": "type",
+      "expectedValue": "email",
+      "source": "FR-02 dòng 44, FR-22"
+    },
+    {
+      "id": "TC-FR02-13",
+      "title": "Ô Mật khẩu dùng type=\"password\"",
+      "type": "gui",
+      "field": "password",
+      "attribute": "type",
+      "expectedValue": "password",
+      "source": "FR-22"
+    }
+  ],
+  "errorPosition": [
+    {
+      "id": "TC-FR02-14",
+      "title": "Thông báo lỗi đăng nhập nằm phía trên nút submit",
+      "type": "gui",
+      "wrongPassword": "Wrong1234!",
+      "source": "FR-22"
+    }
+  ]
+}
