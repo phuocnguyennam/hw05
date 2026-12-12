@@ -1,0 +1,124 @@
+{
+  "feature": "FR-14 – Quản lý Danh mục (Category CRUD)",
+  "source": "README.md mục FR-14 (dòng 186–189), FR-12 (dòng 174–179), FR-21 (dòng 245), FR-22 (dòng 252), SEC-03/04/05",
+  "admin": {
+    "email": "admin@eshop.com",
+    "password": "Admin123!"
+  },
+  "user": {
+    "password": "Test1234!"
+  },
+  "createCases": [
+    {
+      "id": "TC-FR14-01",
+      "title": "Admin thêm danh mục tên hợp lệ → xuất hiện trong bảng",
+      "partition": "Tên không rỗng – chữ thường/số (V)",
+      "type": "positive",
+      "nameTemplate": "HW04 Category {{run}}",
+      "expectedCreated": true,
+      "verifyReload": false
+    },
+    {
+      "id": "TC-FR14-02",
+      "title": "Thêm danh mục với tên rỗng → bị từ chối, bảng không thay đổi",
+      "partition": "Tên rỗng (I)",
+      "type": "negative",
+      "nameTemplate": "",
+      "expectedCreated": false,
+      "verifyReload": false
+    },
+    {
+      "id": "TC-FR14-03",
+      "title": "Thêm danh mục chỉ có khoảng trắng → bị từ chối (diễn giải 'để trống')",
+      "partition": "Tên chỉ có khoảng trắng (I – diễn giải từ FR-14)",
+      "type": "negative",
+      "nameTemplate": "     ",
+      "expectedCreated": false,
+      "verifyReload": false
+    },
+    {
+      "id": "TC-FR14-04",
+      "title": "Thêm danh mục tên tiếng Việt có dấu → lưu và hiển thị đúng",
+      "partition": "Tên tiếng Việt có dấu (V)",
+      "type": "positive",
+      "nameTemplate": "Thiết bị điện tử thông minh {{run}}",
+      "expectedCreated": true,
+      "verifyReload": false
+    },
+    {
+      "id": "TC-FR14-06",
+      "title": "Tải lại trang sau khi thêm danh mục → danh mục vẫn tồn tại",
+      "partition": "Lưu bền vững vào CSDL (V)",
+      "type": "positive",
+      "nameTemplate": "HW04 Persist {{run}}",
+      "expectedCreated": true,
+      "verifyReload": true
+    },
+    {
+      "id": "TC-FR14-08",
+      "title": "Tên danh mục chứa payload HTML/XSS → hiển thị dạng chữ, không chạy script",
+      "partition": "Tên chứa thẻ HTML (V – SEC-04)",
+      "type": "security",
+      "nameTemplate": "<img src=x onerror=\"window.__xssFired=true\"> {{run}}",
+      "expectedCreated": true,
+      "checkXss": true,
+      "verifyReload": false
+    },
+    {
+      "id": "TC-FR14-09",
+      "title": "Tên danh mục chứa ký tự SQL injection → lưu và hiển thị nguyên văn",
+      "partition": "Tên chứa ký tự SQL (V – SEC-05)",
+      "type": "security",
+      "nameTemplate": "' OR 1=1 -- {{run}}",
+      "expectedCreated": true,
+      "verifyReload": false
+    }
+  ],
+  "listCheck": {
+    "id": "TC-FR14-05",
+    "title": "Xem danh sách danh mục → số dòng trên bảng khớp kết quả GET /api/categories",
+    "partition": "Thao tác Xem (V)",
+    "type": "positive"
+  },
+  "deleteCheck": {
+    "id": "TC-FR14-07",
+    "title": "Xóa danh mục vừa tạo → biến mất khỏi bảng và CSDL",
+    "partition": "Thao tác Xóa (V)",
+    "type": "positive",
+    "nameTemplate": "HW04 DeleteMe {{run}}"
+  },
+  "apiAccessChecks": [
+    {
+      "id": "TC-FR14-10",
+      "title": "POST /api/categories bằng token user thường → bị từ chối (401/403)",
+      "partition": "Token role=user gọi POST /api/categories (I – FR-12, SEC-03)",
+      "type": "security",
+      "method": "POST",
+      "categoryName": "Unauthorized Cat"
+    },
+    {
+      "id": "TC-FR14-11",
+      "title": "DELETE /api/categories/:id bằng token user thường → bị từ chối (401/403)",
+      "partition": "Token role=user gọi DELETE /api/categories/:id (I – FR-12, SEC-03)",
+      "type": "security",
+      "method": "DELETE",
+      "categoryName": "Protected Cat For Delete Test"
+    }
+  ],
+  "guiChecks": [
+    {
+      "id": "TC-FR14-12",
+      "title": "Nhãn ô tên danh mục (trường bắt buộc) có ký hiệu *",
+      "type": "gui",
+      "check": "requiredAsterisk",
+      "source": "FR-22 dòng 252"
+    },
+    {
+      "id": "TC-FR14-13",
+      "title": "Nút Xóa danh mục dùng màu đỏ (hành động nguy hiểm)",
+      "type": "gui",
+      "check": "deleteButtonRed",
+      "source": "FR-21 dòng 245"
+    }
+  ]
+}
