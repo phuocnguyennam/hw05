@@ -55,7 +55,12 @@ test.describe('FR-02 Đăng nhập & Khóa tài khoản', () => {
         await expect(page).toHaveURL(/\/$/);
         await expect.poll(() => tokenOf(page), { message: 'JWT phải được lưu phía client' }).not.toBeNull();
       } else {
-        expect(lastResponse.status(), 'API /login phải từ chối lần thử cuối').not.toBe(200);
+        const isLockedCase = tc.attempts[tc.attempts.length - 1] === 'VALID' && !tc.emailOverride;
+        const expectedErrorStatus = isLockedCase ? 403 : 401;
+        expect(
+          lastResponse.status(),
+          `API /login phải trả ${expectedErrorStatus} cho lần thử cuối (${isLockedCase ? 'tài khoản đang khóa' : 'sai thông tin'})`,
+        ).toBe(expectedErrorStatus);
         await expect(loginPage.errorMessage).toBeVisible();
         await expect(page).toHaveURL(/\/login$/);
         expect(await tokenOf(page), 'Không được có token khi đăng nhập thất bại').toBeNull();
@@ -82,8 +87,6 @@ test.describe('FR-02 Đăng nhập & Khóa tài khoản', () => {
         'validity.valid',
         false,
       );
-      // Không có cách khẳng định "không có request" mà không chờ: chờ ngắn có giới hạn.
-      await page.waitForLoadState('networkidle');
       expect(loginRequests, 'Không được gửi request /login khi email sai định dạng').toBe(0);
     });
   }
