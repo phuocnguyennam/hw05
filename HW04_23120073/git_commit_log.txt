@@ -1,4 +1,23 @@
-﻿commit d3659c97247e2d2516fcc6fb269bda72a6c4d5f4
+﻿commit e09f97119cb8694441396d1bda9f18fdf5a80dbb
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   Sun Dec 13 19:43:13 2026 +0700
+
+    docs(hw04): finalize self-assessment grade (090) in README and re-export Report.pdf
+
+ HW04_23120073/README.md  |  13 ++++++-------
+ HW04_23120073/Report.pdf | Bin 282983 -> 273499 bytes
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+commit 74cbe3d0238133d5df02b48b5881814979464cad
+Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
+Date:   Sun Dec 13 19:19:41 2026 +0700
+
+    chore(hw04-gitlog): re-export git_commit_log.txt as UTF-8 text
+
+ HW04_23120073/git_commit_log.txt | Bin 74842 -> 37140 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit d3659c97247e2d2516fcc6fb269bda72a6c4d5f4
 Author: phuocnguyennam <phuocnguyennam2209@gmail.com>
 Date:   Sun Dec 13 19:19:12 2026 +0700
 
