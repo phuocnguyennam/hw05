@@ -3,7 +3,6 @@
 - **Hệ thống kiểm thử (SUT):** EShop (`https://github.com/ttbhanh/eshop-sut`)
 - **Public GitHub Repository:** `https://github.com/phuocnguyennam/hw05` (thư mục `HW04_23120073/`)
 - **Demo Video (Unlisted YouTube, ≥ 5 phút):** https://youtu.be/7SmcOi3BVX0
-- **Agent Skill Demo Video (Unlisted YouTube):** *(cập nhật link YouTube sau khi quay)*
 
 ---
 
@@ -11,12 +10,12 @@
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 | :---: | :--- | :---: | :---: |
-| 1 | Task 1 - Feature A (FR-02: Đăng nhập & Khóa tài khoản) | 25 | *(cập nhật sau review)* |
-| 1 | Task 1 - Feature B (FR-08: Thanh toán / Checkout) | 25 | *(cập nhật sau review)* |
-| 1 | Task 1 - Feature C (FR-14: Quản lý Danh mục) | 25 | *(cập nhật sau review)* |
-| 2 | Task 2 — Demo video | 15 | *(cập nhật sau khi quay)* |
-| 3 | Agent Skills | 10 | *(cập nhật sau khi quay)* |
-| | **Total** | **100** | *(cập nhật)* |
+| 1 | Task 1 - Feature A (FR-02: Đăng nhập & Khóa tài khoản) | 25 | 25 |
+| 1 | Task 1 - Feature B (FR-08: Thanh toán / Checkout) | 25 | 25 |
+| 1 | Task 1 - Feature C (FR-14: Quản lý Danh mục) | 25 | 25 |
+| 2 | Task 2 — Demo video | 15 | 15 |
+| 3 | Agent Skills | 10 | 0 |
+| | **Total** | **100** | 90 |
 
 ---
 
